@@ -28,7 +28,7 @@ def build_stt(cfg: AgentConfig):
         from pipecat.services.openai.stt import OpenAISTTService
 
         return OpenAISTTService(
-            api_key=cfg.api_key("openai"),
+            **_drop_empty(api_key=cfg.api_key("openai"), base_url=cfg.stt_base_url),
             settings=OpenAISTTService.Settings(
                 **_drop_empty(model=model, language=_language(cfg.language))
             ),

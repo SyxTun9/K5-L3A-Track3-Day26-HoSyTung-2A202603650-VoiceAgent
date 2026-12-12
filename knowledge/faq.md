@@ -1,34 +1,55 @@
-# Knowledge base mẫu — Voice Agent cơ bản
+# Quy chế Học vụ & Hỗ trợ Sinh viên — Phòng Đào tạo
 
-Mỗi mục bắt đầu bằng "## Câu hỏi". Phần bên dưới là câu trả lời mà agent được phép dùng.
-Học viên thay file này bằng tài liệu của domain mình chọn (tối thiểu 15 mục).
+## Giờ làm việc của Phòng Đào tạo?
+Phòng Đào tạo làm việc từ thứ Hai đến thứ Sáu. Buổi sáng từ 8 giờ đến 11 giờ 30 phút, buổi chiều từ 13 giờ 30 phút đến 17 giờ. Thứ Bảy, Chủ nhật và ngày lễ phòng nghỉ.
 
-## Voice agent là gì?
-Voice agent là hệ thống trò chuyện bằng giọng nói: nghe người dùng nói, hiểu ý định, có thể gọi công cụ để lấy thông tin, rồi trả lời lại bằng giọng nói theo thời gian thực.
+## Đăng ký tín chỉ tối thiểu và tối đa mỗi học kỳ?
+Mỗi học kỳ chính, sinh viên phải đăng ký tối thiểu 12 tín chỉ và tối đa 22 tín chỉ. Riêng sinh viên năm cuối chỉ còn ít môn để tốt nghiệp hoặc đang bị cảnh báo học vụ có thể đăng ký ít hơn 12 tín chỉ theo tư vấn của cố vấn học tập.
 
-## Pipeline cascade STT LLM TTS hoạt động như thế nào?
-Pipeline cascade gồm ba bước nối tiếp. Speech-to-Text chuyển giọng nói thành văn bản, mô hình ngôn ngữ LLM đọc văn bản và tạo câu trả lời, sau đó Text-to-Speech đọc câu trả lời thành giọng nói. Ưu điểm là dễ thay từng thành phần và dễ debug.
+## Điều kiện rút bớt học phần sau khi đăng ký tín chỉ?
+Sinh viên được rút bớt học phần trong vòng 2 tuần đầu của học kỳ trên cổng thông tin sinh viên mà không bị tính phí. Sau thời hạn này, việc rút môn sẽ không được hoàn học phí và vẫn ghi điểm rút môn trên bảng điểm.
 
-## Speech-to-Text STT là gì?
-Speech-to-Text, hay nhận dạng giọng nói, là mô hình chuyển âm thanh thành văn bản. Ví dụ Whisper, GPT-4o Transcribe hoặc Deepgram Nova. Chất lượng STT ảnh hưởng trực tiếp tới việc agent hiểu đúng câu hỏi.
+## Cách tính điểm tổng kết môn học và thang điểm?
+Điểm tổng kết môn học thường gồm 30 phần trăm điểm quá trình, 20 phần trăm điểm giữa kỳ và 50 phần trăm điểm thi cuối kỳ. Trường quy đổi điểm từ thang 10 sang thang điểm chữ A, B, C, D, F và thang điểm 4 để tính điểm trung bình tích lũy.
 
-## Text-to-Speech TTS là gì?
-Text-to-Speech là mô hình tổng hợp giọng nói từ văn bản. Có thể chỉnh giọng đọc, tốc độ và phong cách. TTS dạng streaming giúp phát âm thanh ngay khi có câu đầu tiên, giảm thời gian chờ.
+## Điểm qua môn tối thiểu là bao nhiêu?
+Sinh viên cần đạt tối thiểu 4,0 điểm trên thang 10, tương đương điểm D hoặc 1,0 trên thang 4, để qua môn. Với các học phần thực tập và khóa luận tốt nghiệp, điểm qua môn tối thiểu là 5,5 điểm trên thang 10.
 
-## VAD phát hiện giọng nói là gì?
-VAD, viết tắt của Voice Activity Detection, xác định lúc nào người dùng đang nói và lúc nào im lặng. Dự án này dùng Silero VAD. Tham số stop secs quyết định im lặng bao lâu thì coi là người dùng đã nói xong.
+## Học lại và học cải thiện điểm quy định thế nào?
+Nếu bị điểm F, sinh viên bắt buộc phải đăng ký học lại học phần đó ở các học kỳ sau. Với các môn đạt điểm D hoặc C, sinh viên được quyền đăng ký học cải thiện và hệ thống sẽ lấy điểm cao nhất giữa các lần học.
 
-## Độ trễ latency trong voice agent là gì?
-Độ trễ là khoảng thời gian từ lúc người dùng ngừng nói đến lúc nghe được âm thanh đầu tiên của bot. Hội thoại tự nhiên cần độ trễ dưới khoảng một giây. Độ trễ gồm thời gian chờ VAD, STT, thời gian ra token đầu tiên của LLM và thời gian ra âm thanh đầu tiên của TTS.
+## Quy định nghỉ học và điều kiện cấm thi cuối kỳ?
+Sinh viên nghỉ học quá 20 phần trăm tổng số tiết của học phần sẽ bị cấm thi cuối kỳ và nhận điểm 0 cho bài thi đó. Mọi buổi nghỉ có phép cần nộp đơn kèm giấy xác nhận y tế hoặc lý do chính đáng cho giảng viên trong vòng 3 ngày.
 
-## Làm sao để giảm độ trễ?
-Có thể giảm stop secs của VAD, chọn model LLM nhỏ và nhanh, giới hạn số token trả lời, dùng TTS streaming và đặt server gần người dùng. Đổi lại, stop secs quá nhỏ sẽ dễ cắt ngang khi người dùng ngập ngừng.
+## Thủ tục xin hoãn thi cuối kỳ khi bị ốm hoặc có việc đột xuất?
+Khi bị ốm hoặc có việc đột xuất không thể dự thi, sinh viên nộp đơn xin hoãn thi kèm giấy xác nhận của bệnh viện về Phòng Đào tạo trước giờ thi hoặc chậm nhất 3 ngày sau ngày thi. Nếu được duyệt, sinh viên sẽ thi bù ở đợt thi phụ mà không bị điểm 0.
 
-## Barge-in hay ngắt lời là gì?
-Barge-in là khả năng người dùng nói chen ngang khi bot đang nói. Khi phát hiện người dùng nói, bot dừng phát âm thanh và lắng nghe câu mới. Trong dự án này bật tắt bằng biến ALLOW INTERRUPTIONS.
+## Quy trình xin phúc khảo bài thi?
+Sinh viên nộp đơn phúc khảo trực tuyến trên cổng thông tin trong vòng 7 ngày kể từ khi công bố điểm thi. Lệ phí phúc khảo là 30 nghìn đồng mỗi môn, kết quả sẽ được trả sau 10 ngày làm việc và hoàn lại lệ phí nếu điểm thay đổi.
 
-## Function calling giúp gì cho voice agent?
-Function calling cho phép LLM gọi công cụ như tra cứu tài liệu, kiểm tra đơn hàng hay đặt lịch. Nhờ vậy câu trả lời dựa trên dữ liệu thật thay vì mô hình tự đoán, giảm hiện tượng bịa thông tin.
+## Điều kiện xét học bổng khuyến khích học tập?
+Để xét học bổng khuyến khích học tập, sinh viên phải đăng ký từ 15 tín chỉ trở lên trong kỳ, không có môn nào dưới 5,5 điểm và điểm rèn luyện đạt từ 80 điểm trở lên. Mức học bổng chia làm ba loại khá, giỏi và xuất sắc dựa trên điểm trung bình học kỳ từ 3,2 trên thang 4 trở lên.
 
-## Pipecat là gì?
-Pipecat là framework mã nguồn mở bằng Python để xây dựng voice agent thời gian thực. Pipecat ghép các thành phần như transport, STT, LLM, TTS thành một pipeline và hỗ trợ nhiều nhà cung cấp dịch vụ khác nhau.
+## Thủ tục bảo lưu kết quả học tập và tạm dừng học?
+Sinh viên có thể xin bảo lưu kết quả học tập tối đa 2 học kỳ liên tiếp vì lý do sức khỏe, nghĩa vụ quân sự hoặc hoàn cảnh gia đình. Bạn cần nộp đơn xin bảo lưu có chữ ký cố vấn học tập tại Phòng Đào tạo trước khi học kỳ mới bắt đầu ít nhất 2 tuần.
+
+## Điều kiện chuyển ngành hoặc học song ngành?
+Sinh viên được xét chuyển ngành hoặc đăng ký học song ngành sau khi hoàn thành năm thứ nhất và không đang trong diện cảnh báo học vụ. Điều kiện là điểm trung bình tích lũy đạt từ 2,5 trên thang 4 trở lên và đáp ứng điểm trúng tuyển của ngành muốn chuyển sang.
+
+## Yêu cầu chuẩn đầu ra ngoại ngữ để tốt nghiệp?
+Sinh viên cần đạt chuẩn ngoại ngữ bậc 4 theo khung năng lực 6 bậc Việt Nam, tương đương chứng chỉ tiếng Anh B2 hoặc IELTS từ 5,5 trở lên. Chứng chỉ cần còn thời hạn và nộp về Phòng Đào tạo trước đợt xét tốt nghiệp ít nhất 1 tháng.
+
+## Quy định về thực tập tốt nghiệp và khóa luận?
+Sinh viên được đăng ký thực tập tốt nghiệp từ học kỳ 7 khi đã tích lũy ít nhất 90 tín chỉ. Để làm khóa luận tốt nghiệp, điểm trung bình tích lũy cần đạt từ 2,8 trên thang 4 trở lên; sinh viên chưa đủ điều kiện sẽ học các học phần thay thế.
+
+## Điều kiện cảnh báo học vụ và buộc thôi học?
+Sinh viên bị cảnh báo học vụ khi điểm trung bình học kỳ dưới 1,0 ở học kỳ đầu, hoặc dưới 1,2 ở các học kỳ tiếp theo, hoặc nợ quá 24 tín chỉ. Nếu bị cảnh báo học vụ 2 học kỳ liên tiếp hoặc quá thời gian đào tạo tối đa, sinh viên sẽ bị xét buộc thôi học.
+
+## Cách xin cấp bảng điểm và giấy xác nhận sinh viên?
+Bạn gửi yêu cầu cấp bảng điểm hoặc giấy xác nhận sinh viên trực tuyến trên cổng thông tin, mục Dịch vụ một cửa. Giấy xác nhận miễn phí và nhận sau 1 ngày làm việc; bảng điểm có dấu đỏ thu phí 10 nghìn đồng mỗi bản và nhận sau 2 ngày làm việc tại Phòng Đào tạo.
+
+## Thủ tục làm lại thẻ sinh viên khi bị mất?
+Khi mất thẻ sinh viên, bạn báo khóa thẻ và đăng ký cấp lại tại Phòng Công tác Sinh viên tầng 1, nhà A. Lệ phí làm lại thẻ là 50 nghìn đồng và bạn nhận thẻ mới sau 5 ngày làm việc.
+
+## Hạn đóng học phí và quy định miễn giảm học phí?
+Sinh viên cần hoàn thành đóng học phí trong vòng 4 tuần đầu của học kỳ qua chuyển khoản ngân hàng hoặc cổng thanh toán trực tuyến. Sinh viên thuộc diện chính sách hoặc hộ nghèo nộp hồ sơ xét miễn giảm học phí tại Phòng Công tác Sinh viên trong 3 tuần đầu học kỳ.

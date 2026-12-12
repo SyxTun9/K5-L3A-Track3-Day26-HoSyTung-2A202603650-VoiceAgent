@@ -52,9 +52,17 @@ def test_service_factory(base_env, overrides, stt_cls, llm_cls, tts_cls):
 
 
 def test_openai_compatible_base_url(base_env):
-    cfg = load_config({**base_env, "LLM_BASE_URL": "http://localhost:11434/v1"})
+    cfg = load_config(
+        {
+            **base_env,
+            "LLM_BASE_URL": "http://localhost:11434/v1",
+            "STT_BASE_URL": "https://api.groq.com/openai/v1",
+        }
+    )
     llm = build_llm(cfg, "x")
+    stt = build_stt(cfg)
     assert "localhost:11434" in str(llm._client.base_url)
+    assert "api.groq.com" in str(stt._client.base_url)
 
 
 def test_tool_registers_on_llm(base_env):
